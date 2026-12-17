@@ -1,1 +1,16 @@
-# download
+- 安裝：雙擊 InstallService.exe 並同意管理員提示；完成後安裝檔可刪除，再登出登入以啟動開檔與恢復功能。
+- 自啟動：下載服務開機後自動啟動；開檔程序在使用者登入後自動啟動。
+- 下載：將檔案上傳至 GitHub download 根目錄，並把 latest.txt 寫成檔名；本機已有同名檔案就略過，不會覆蓋。
+- 開啟：將 open.txt 寫成檔名；程式會先下載，再使用預設應用程式開啟。
+- 頻率：啟動後立即檢查網站，之後約每兩分鐘檢查一次；檔案仍開著就略過，能確認自己開的應用程式已結束時才重新開啟。
+- 關閉講義：清空 open.txt，嘗試正常關閉程式能辨認的講義視窗，保留下載檔案；共用既有應用程式的視窗可能無法自動關閉。
+- 全部清除：open.txt 寫 clear，清除接收器下載的所有講義，保留手動加入的檔案與紀錄。
+- 指定清除：open.txt 寫 檔名 clear，例如 images (43).jpg clear；清除指令存在期間不重新下載對應檔案。
+- 程序恢復：工作排程器約每兩分鐘啟動一次開檔程序；仍在執行就略過，被結束後會再次啟動。
+- 恢復排程：名稱為 InfoClubHandoutViewerRecovery，可在「工作排程器」查看或停用。
+- 檔案位置：按 Win + R 輸入 %PUBLIC%\Documents\資訊社講義；receiver.log 可查看下載及錯誤紀錄。
+- 服務名稱：內部名稱 InfoClubHandout，在「服務」中顯示為「資訊社講義接收器」。
+- 暫停：在管理員 PowerShell 執行 Stop-Service InfoClubHandout；停止下載及開檔處理，恢復排程也不會讓開檔程序持續運作。
+- 恢復：在管理員 PowerShell 執行 Start-Service InfoClubHandout；下載立即恢復，已登入時開檔程序會由排程約兩分鐘內恢復。
+- 更新：重新執行新版 InstallService.exe，再登出登入，已下載資料會保留。
+- 移除：雙擊新版 UninstallService.exe 並確認，移除服務、恢復排程、登入啟動項、接收器，以及整個公用講義資料夾（包含手動加入的檔案）。
